@@ -1,0 +1,11 @@
+Association,From Connection,To Connection,From Object,To Object
+core.DataSetDataFlow,ORACLE_PROD,FABRIC_LAKEHOUSE_PROD,SALES/ORDERS,dbo/orders
+core.DirectionalDataFlow,ORACLE_PROD,FABRIC_LAKEHOUSE_PROD,SALES/ORDERS/ORDER_ID,dbo/orders/order_id
+core.DirectionalDataFlow,ORACLE_PROD,FABRIC_LAKEHOUSE_PROD,SALES/ORDERS/CUSTOMER_ID,dbo/orders/customer_id
+core.DirectionalDataFlow,ORACLE_PROD,FABRIC_LAKEHOUSE_PROD,SALES/ORDERS/AMOUNT,dbo/orders/amount
+core.DataSetDataFlow,ORACLE_PROD,FABRIC_LAKEHOUSE_PROD,SALES/CUSTOMERS,dbo/customers
+core.DirectionalDataFlow,ORACLE_PROD,FABRIC_LAKEHOUSE_PROD,SALES/CUSTOMERS/CUSTOMER_ID,dbo/customers/customer_id
+core.DirectionalDataFlow,ORACLE_PROD,FABRIC_LAKEHOUSE_PROD,SALES/CUSTOMERS/NAME,dbo/customers/customer_name
+core.DataSetDataFlow,ORACLE_PROD,FABRIC_LAKEHOUSE_PROD,HR/EMPLOYEES,dbo/employees
+core.DirectionalDataFlow,ORACLE_PROD,FABRIC_LAKEHOUSE_PROD,HR/EMPLOYEES/EMP_ID,dbo/employees/employee_id
+core.DirectionalDataFlow,ORACLE_PROD,FABRIC_LAKEHOUSE_PROD,HR/EMPLOYEES/DEPT_ID,dbo/employees/department_id

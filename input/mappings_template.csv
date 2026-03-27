@@ -1,0 +1,11 @@
+ORACLE_SCHEMA,ORACLE_TABLE,ORACLE_COLUMN,FABRIC_SCHEMA,FABRIC_TABLE,FABRIC_COLUMN
+SALES,ORDERS,,dbo,orders,
+SALES,ORDERS,ORDER_ID,dbo,orders,order_id
+SALES,ORDERS,CUSTOMER_ID,dbo,orders,customer_id
+SALES,ORDERS,AMOUNT,dbo,orders,amount
+SALES,CUSTOMERS,,dbo,customers,
+SALES,CUSTOMERS,CUSTOMER_ID,dbo,customers,customer_id
+SALES,CUSTOMERS,NAME,dbo,customers,customer_name
+HR,EMPLOYEES,,dbo,employees,
+HR,EMPLOYEES,EMP_ID,dbo,employees,employee_id
+HR,EMPLOYEES,DEPT_ID,dbo,employees,department_id

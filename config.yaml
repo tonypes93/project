@@ -1,0 +1,52 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Informatica EDC – Custom Lineage Generator
+# Configurazione generale
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Risorse EDC ──────────────────────────────────────────────────────────────
+# I nomi devono corrispondere esattamente ai Resource Name registrati in EDC
+edc:
+  oracle_resource_name: "ORACLE_PROD"          # es. nome risorsa Oracle in EDC
+  fabric_resource_name: "FABRIC_LAKEHOUSE_PROD" # es. nome risorsa Fabric in EDC
+
+  # Path separator usato da EDC per costruire i percorsi degli oggetti
+  # Tipicamente "/" per risorse relazionali
+  path_separator: "/"
+
+  # Livello di granularità del lineage da generare
+  # "table"  → solo table-to-table
+  # "column" → table-to-table + column-to-column (richiede colonne mapping nel file input)
+  lineage_level: "table"
+
+# ── Connessione EDC (per upload via REST API) ────────────────────────────────
+edc_api:
+  base_url: "https://your-edc-host:9085"   # URL base di Informatica EDC
+  username: "admin"
+  password: "admin"                         # Preferire variabile env: EDC_PASSWORD
+  verify_ssl: true
+  timeout_seconds: 60
+
+# ── File di input (mappature Oracle → Fabric) ────────────────────────────────
+input:
+  file_path: "input/mappings.xlsx"   # Supporta .xlsx, .xls, .csv
+  sheet_name: "Mappings"             # Solo per Excel; ignorato per CSV
+  # Nomi colonne attesi nel file di input
+  columns:
+    oracle_schema: "ORACLE_SCHEMA"
+    oracle_table:  "ORACLE_TABLE"
+    oracle_column: "ORACLE_COLUMN"   # Opzionale, necessario solo per lineage_level=column
+    fabric_schema: "FABRIC_SCHEMA"
+    fabric_table:  "FABRIC_TABLE"
+    fabric_column: "FABRIC_COLUMN"   # Opzionale, necessario solo per lineage_level=column
+
+# ── File di output ────────────────────────────────────────────────────────────
+output:
+  directory: "output"
+  lineage_csv: "custom_lineage.csv"   # CSV da importare in EDC
+  report_csv:  "lineage_report.csv"   # Report riepilogativo delle righe generate
+
+# ── Association type EDC ──────────────────────────────────────────────────────
+# Tipi standard EDC per custom lineage relazionale
+associations:
+  table_to_table:   "core.DataSetDataFlow"
+  column_to_column: "core.DirectionalDataFlow"
